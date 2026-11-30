@@ -1,0 +1,266 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --theater-void: #050709;
+  --theater-indigo: #0a1016;
+  --silk-gold: #eed6a0;
+  --silk-emerald: #6ad4b6;
+  --veto-coral: #ff4858;
+  --amend-amber: #f5b942;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--theater-void);
+  color: #e8eef3;
+}
+
+@layer components {
+  /* Deep nocturnal gallery backdrop with warm champagne-jade mid-band glow */
+  .chorus-theater-bg {
+    background:
+      radial-gradient(
+        ellipse 82% 44% at 50% 30%,
+        rgba(56, 72, 68, 0.22) 0%,
+        rgba(16, 24, 30, 0.12) 52%,
+        rgba(5, 7, 9, 0) 82%
+      ),
+      linear-gradient(180deg, #040608 0%, #06090d 50%, #040507 100%);
+  }
+
+  /* Soft-fading architectural floor grid (NO harsh top horizontal line to clash with 3D corners!) */
+  .chorus-codex-grid {
+    position: relative;
+  }
+
+  .chorus-codex-grid::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(210, 224, 236, 0.048) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(210, 224, 236, 0.048) 1px, transparent 1px);
+    background-size: 36px 36px;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(0, 0, 0, 0.45) 14%,
+      rgba(0, 0, 0, 1) 30%,
+      rgba(0, 0, 0, 0.85) 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(0, 0, 0, 0.45) 14%,
+      rgba(0, 0, 0, 1) 30%,
+      rgba(0, 0, 0, 0.85) 100%
+    );
+  }
+
+  /* Shared unified 3D vanishing-point camera stage for both symmetrical monoliths */
+  .chorus-3d-stage {
+    perspective: 1180px;
+    perspective-origin: 50% 48%;
+  }
+
+  .chorus-slab-wrapper {
+    transform-style: preserve-3d;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (min-width: 1024px) {
+    .chorus-slab-left {
+      transform: rotateY(13.5deg) rotateX(2.6deg);
+      transform-origin: right center;
+    }
+
+    .chorus-slab-right {
+      transform: rotateY(-13.5deg) rotateX(2.6deg);
+      transform-origin: left center;
+    }
+
+    .chorus-slab-left:hover {
+      transform: rotateY(11.5deg) rotateX(2deg) translateZ(6px);
+    }
+
+    .chorus-slab-right:hover {
+      transform: rotateY(-11.5deg) rotateX(2deg) translateZ(6px);
+    }
+  }
+
+  /* Physical 3D extruded glass backplate shifted back along -Z */
+  .chorus-monolith-backplate {
+    transform: translateZ(-14px);
+    border-radius: 3px;
+    background: linear-gradient(
+      165deg,
+      rgba(16, 22, 29, 0.72) 0%,
+      rgba(6, 9, 13, 0.92) 100%
+    );
+    border: 1px solid rgba(206, 224, 240, 0.14);
+    box-shadow: 0 32px 68px rgba(0, 0, 0, 0.82);
+  }
+
+  /* Machined outer crystal thickness flank */
+  .chorus-flank-left {
+    transform: rotateY(-90deg) translateZ(7px);
+    transform-origin: left center;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 250, 235, 0.45) 0%,
+      rgba(182, 206, 226, 0.22) 38%,
+      rgba(90, 112, 132, 0.18) 76%,
+      rgba(238, 214, 160, 0.32) 100%
+    );
+    border-top: 1px solid rgba(255, 255, 255, 0.55);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  }
+
+  .chorus-flank-right {
+    transform: rotateY(90deg) translateZ(7px);
+    transform-origin: right center;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 250, 235, 0.45) 0%,
+      rgba(182, 206, 226, 0.22) 38%,
+      rgba(90, 112, 132, 0.18) 76%,
+      rgba(238, 214, 160, 0.32) 100%
+    );
+    border-top: 1px solid rgba(255, 255, 255, 0.55);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  }
+
+  /* Front machined smoked-glass monolith surface with metallic gradient bevel */
+  .chorus-monolith {
+    position: relative;
+    border-radius: 3px;
+    background:
+      linear-gradient(
+        132deg,
+        rgba(255, 255, 255, 0.085) 0%,
+        rgba(255, 255, 255, 0.015) 28%,
+        rgba(14, 19, 26, 0.0) 56%,
+        rgba(238, 214, 160, 0.035) 86%,
+        rgba(255, 255, 255, 0.05) 100%
+      ),
+      linear-gradient(
+        165deg,
+        rgba(20, 26, 34, 0.78) 0%,
+        rgba(11, 15, 21, 0.88) 54%,
+        rgba(7, 10, 14, 0.94) 100%
+      );
+    backdrop-filter: blur(20px) saturate(135%);
+    -webkit-backdrop-filter: blur(20px) saturate(135%);
+    box-shadow:
+      0 26px 56px rgba(0, 0, 0, 0.72),
+      inset 0 1px 0 rgba(255, 255, 255, 0.28),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+      inset 1px 0 0 rgba(255, 255, 255, 0.12),
+      inset -1px 0 0 rgba(255, 255, 255, 0.12);
+  }
+
+  /* Precision brushed titanium & champagne-gold perimeter hairline */
+  .chorus-monolith::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    background: linear-gradient(
+      142deg,
+      rgba(255, 250, 236, 0.56) 0%,
+      rgba(176, 202, 224, 0.22) 32%,
+      rgba(142, 168, 192, 0.12) 64%,
+      rgba(238, 214, 160, 0.42) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+
+  /* Subtle crimson rim refraction on monoliths when proposal is VETOED */
+  .chorus-monolith-veto::before {
+    background: linear-gradient(
+      142deg,
+      rgba(255, 245, 236, 0.48) 0%,
+      rgba(182, 200, 218, 0.18) 38%,
+      rgba(255, 72, 88, 0.42) 78%,
+      rgba(255, 118, 130, 0.62) 100%
+    );
+  }
+
+  /* Soft ambient 3D floor cast shadow beneath elevated glass slabs */
+  .chorus-floor-shadow {
+    background: radial-gradient(
+      ellipse at center,
+      rgba(0, 0, 0, 0.85) 0%,
+      rgba(0, 0, 0, 0.42) 52%,
+      rgba(0, 0, 0, 0) 78%
+    );
+    transform: translateZ(-20px);
+  }
+
+  /* Seamless editorial highlights (no gray boxes on inactive lines) */
+  .clause-breach {
+    border-left: 2.5px solid #ff4858;
+    background: linear-gradient(
+      90deg,
+      rgba(255, 56, 78, 0.34) 0%,
+      rgba(255, 56, 78, 0.14) 58%,
+      rgba(255, 56, 78, 0.02) 100%
+    );
+    box-shadow: inset 14px 0 24px -10px rgba(255, 56, 78, 0.52);
+  }
+
+  .clause-amend {
+    border-left: 2.5px solid #f5b942;
+    background: linear-gradient(
+      90deg,
+      rgba(245, 185, 66, 0.28) 0%,
+      rgba(245, 185, 66, 0.10) 60%,
+      rgba(245, 185, 66, 0.01) 100%
+    );
+    box-shadow: inset 14px 0 22px -10px rgba(245, 185, 66, 0.40);
+  }
+
+  .clause-compliant {
+    border-left: 2.5px solid #eed6a0;
+    background: linear-gradient(
+      90deg,
+      rgba(238, 214, 160, 0.24) 0%,
+      rgba(106, 212, 182, 0.10) 62%,
+      rgba(106, 212, 182, 0.01) 100%
+    );
+    box-shadow: inset 14px 0 22px -10px rgba(238, 214, 160, 0.36);
+  }
+}
+
+.chorus-scroll::-webkit-scrollbar {
+  width: 3px;
+  height: 3px;
+}
+.chorus-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.chorus-scroll::-webkit-scrollbar-thumb {
+  background: rgba(210, 224, 236, 0.18);
+}
+.chorus-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(238, 214, 160, 0.5);
+}

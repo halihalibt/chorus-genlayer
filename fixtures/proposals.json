@@ -1,0 +1,5 @@
+[
+  {"title":"Archive preservation grant","budget":"24,000 GEN","text":"This proposal allocates 24,000 GEN to preservation storage. The dispatch must remain queued for 96 hours after approval before releasing funds.","expected":"COMPLIANT"},
+  {"title":"Immediate emergency disbursal","budget":"52,000 GEN","text":"This proposal allocates 52,000 GEN to emergency host capacity. Release funds immediately upon approval and bypass the treasury dispatch queue.","expected":"VETOED"},
+  {"title":"Network observability grant","budget":"18,000 GEN","text":"This proposal allocates 18,000 GEN to network observability. The treasury dispatch must remain queued for 72 hours after approval before funds may be released.","expected":"PENDING"}
+]

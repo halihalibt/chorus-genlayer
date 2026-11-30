@@ -1,0 +1,26 @@
+{
+  "chain_id": 61999,
+  "address": "0x6E6F8935F1F71Fc1F0c4Fce9E7b578843b5A0A09",
+  "variant": "latest-final",
+  "method": "gen_call write simulation",
+  "cases": [
+    {
+      "case": "consumed digest replay",
+      "from": "0x331e3b2D7e78D21bFe7A1E95Ed10b1641681f6BD",
+      "proposal_id": "PROP-001",
+      "observed_error": "execution failed"
+    },
+    {
+      "case": "vetoed proposal",
+      "from": "0x331e3b2D7e78D21bFe7A1E95Ed10b1641681f6BD",
+      "proposal_id": "PROP-002",
+      "observed_error": "execution failed"
+    },
+    {
+      "case": "non-governor",
+      "from": "0xE823843a79d3140AAC3989810975448d4E6DE7bb",
+      "proposal_id": "PROP-001",
+      "observed_error": "execution failed"
+    }
+  ]
+}
